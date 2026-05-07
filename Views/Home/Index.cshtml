@@ -1,0 +1,286 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<style>
+    body {
+        background-image: url('/images/a.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    .content-wrapper {
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 2rem;
+        border-radius: 0.5rem;
+        margin: 2rem auto;
+        max-width: 800px;
+    }
+
+    /* Quick Links Section */
+    .quick-links {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        margin: 2rem 0;
+        flex-wrap: wrap;
+    }
+
+    .quick-link {
+        background: rgba(0, 0, 0, 0.85);
+        border: 2px solid #333;
+        border-radius: 10px;
+        padding: 1rem;
+        width: 120px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+    }
+
+        .quick-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: #ffc107;
+        }
+
+        .quick-link i {
+            font-size: 2rem;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-link span {
+            display: block;
+            color: white;
+            font-weight: 500;
+        }
+
+    /* Student Count Badge */
+    .student-count {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #ff3333;
+        color: white;
+        border-radius: 50%;
+        width: 25px;
+        height: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+    }
+
+    /* Existing styles */
+    .user-info p:hover {
+        color: #ffc107;
+        transform: scale(1.02);
+        transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .user-info h1:hover {
+        text-shadow: 0 0 10px #ffc107;
+        transition: text-shadow 0.3s ease;
+    }
+
+    .user-info i {
+        color: white;
+        font-size: 1.2em;
+        vertical-align: middle;
+    }
+
+    .animated-heading {
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: transform 1.2s ease-out, opacity 1.2s ease-out;
+        background-color: rgba(0, 0, 0, 0.7);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        margin: 2rem auto;
+        max-width: 800px;
+    }
+
+        .animated-heading.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .animated-heading:hover {
+            color: gold;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            transform: scale(1.1);
+        }
+
+    /* Student count modal */
+    .student-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+        .student-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+    .student-modal-content {
+        background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        max-width: 500px;
+        border: 2px solid #ffc107;
+        box-shadow: 0 0 25px rgba(255, 193, 7, 0.6);
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+    }
+
+    .student-modal.active .student-modal-content {
+        transform: scale(1);
+    }
+
+    .student-modal-icon {
+        font-size: 4rem;
+        color: #ffc107;
+        margin-bottom: 1rem;
+    }
+
+    .student-modal-title {
+        color: #ffc107;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .student-modal-count {
+        font-size: 3rem;
+        color: white;
+        margin: 1rem 0;
+        font-weight: bold;
+    }
+
+    .student-modal-close {
+        background: #ffc107;
+        color: black;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+        .student-modal-close:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 152, 0, 0.3);
+        }
+
+    @@keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+        }
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="text-center text-light p-4 rounded shadow-sm user-info">
+        <h1 class="fw-bold text-warning mb-4">
+            <i class="bi bi-person-circle me-2"></i>User Logged In Information
+        </h1>
+        <p class="fs-5"><i class="bi bi-card-text me-2"></i><strong>User ID:</strong> @ViewData["UserID"]</p>
+        <p class="fs-5"><i class="bi bi-person-fill me-2"></i><strong>User Name:</strong> @ViewData["UserName"]</p>
+        <p class="fs-5"><i class="bi bi-shield-lock me-2"></i><strong>User Role:</strong> @ViewData["UserRole"]</p>
+    </div>
+</div>
+
+<!-- Quick Links Section -->
+<div class="quick-links">
+    <div class="quick-link" id="studentsLink">
+        <i class="bi bi-people-fill"></i>
+        <span>Students</span>
+        <div class="student-count" id="studentCount">0</div>
+    </div>
+    <div class="quick-link">
+        <i class="bi bi-journal-bookmark-fill"></i>
+        <span>Courses</span>
+    </div>
+    <div class="quick-link">
+        <i class="bi bi-calendar-event-fill"></i>
+        <span>Schedule</span>
+    </div>
+    <div class="quick-link">
+        <i class="bi bi-graph-up"></i>
+        <span>Reports</span>
+    </div>
+    <div class="quick-link">
+        <i class="bi bi-gear-fill"></i>
+        <span>Settings</span>
+    </div>
+</div>
+
+<h1 class="text-center text-warning animated-heading" id="animatedHeading">Student Management System</h1>
+
+<!-- Student Count Modal -->
+<div class="student-modal" id="studentModal">
+    <div class="student-modal-content">
+        <div class="student-modal-icon">
+            <i class="bi bi-people-fill"></i>
+        </div>
+        <h2 class="student-modal-title">Students Registered</h2>
+        <div class="student-modal-count" id="modalStudentCount">0</div>
+        <p>Total students in the system</p>
+        <button class="student-modal-close" onclick="hideStudentModal()">
+            Close
+        </button>
+    </div>
+</div>
+
+<script>
+    window.onload = function() {
+        document.getElementById('animatedHeading').classList.add('visible');
+
+        // Simulate fetching student count (replace with actual API call)
+        fetchStudentCount();
+
+        // Add click event to students link
+        document.getElementById('studentsLink').addEventListener('click', showStudentModal);
+    };
+
+    function fetchStudentCount() {
+        // In a real application, you would fetch this from your API
+        // Example: fetch('/api/students/count').then(...)
+
+        // Simulating API call with random number for demo
+        setTimeout(() => {
+            const randomCount = Math.floor(Math.random() * 100) + 50; // Random number between 50-150
+            document.getElementById('studentCount').textContent = randomCount;
+            document.getElementById('modalStudentCount').textContent = randomCount;
+        }, 500);
+    }
+
+    function showStudentModal() {
+        document.getElementById('studentModal').classList.add('active');
+    }
+
+    function hideStudentModal() {
+        document.getElementById('studentModal').classList.remove('active');
+    }
+</script>

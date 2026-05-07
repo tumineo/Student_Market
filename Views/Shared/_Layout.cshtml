@@ -1,0 +1,257 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using StudMarket.Models
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] ?? "StudMarket")</title>
+
+    <!-- Combined CSS (removed duplicate Bootstrap) -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/black-gold-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ASPNETCore_DB.styles.css" asp-append-version="true" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">StudMarket</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Home" asp-action="SeedDatabase">Database</a>
+                        </li>
+                        
+
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Index">Students</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Admin" asp-action="Products">Products</a>
+                                </li>
+                            }
+                            if (User.IsInRole("User"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Home" asp-action="About">About Us</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Home" asp-action="Contact">Contact</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Create">Enroll</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Student" asp-action="Details">Your Details</a>
+                                </li>
+                                
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-controller="Marketplace" asp-action="Index">Marketplace</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5 class="fw-bold text-primary">
+                        <h5 class="fw-bold text-muted">
+                            <i class="bi bi-cart-fill me-2"></i>StudMarket
+                        </h5>
+
+
+                    </h5>
+                    <p class="hover-effect">Connecting students with the products and resources they want to purchase.</p>
+                </div>
+
+
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="fw-bold text-muted">Quick Links</h5>
+
+
+                    <ul class="list-unstyled">
+                        <li><a class="text-decoration-none text-dark d-block py-1 hover-effect" asp-controller="Home" asp-action="Product"> Products</a></li>
+                        <li><a class="text-decoration-none text-dark d-block py-1 hover-effect" asp-controller="Home" asp-action="Student"> Students</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-3 mb-4 mb-md-0">
+                    <h5 class="fw-bold text-muted">Contact</h5>
+
+
+                    <ul class="list-unstyled text-muted">
+                        <li>
+                            <i class="bi bi-building contact-icon"></i>
+                            <span class="hover-highlight">Central University of Technology</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-geo-alt-fill contact-icon"></i>
+                            <span class="hover-highlight">1 Mothusi Road, Thabong, Welkom</span>
+                        </li>
+                        <li>
+                            <i class="bi bi-envelope-fill contact-icon"></i>
+                            <a href="mailto:info@studmarkert.com" class="hover-highlight text-decoration-none text-dark">info@studmarkert.com</a>
+                        </li>
+                        <li>
+                            <i class="bi bi-telephone-fill contact-icon"></i>
+                            <a href="tel:+27564567890" class="hover-highlight text-decoration-none text-dark">056 456-7890</a>
+                        </li>
+                    </ul>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <h5 class="fw-bold">Connect With Us</h5>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/profile.php?id=61576001313761" target="_blank" class="me-3 text-decoration-none text-muted">
+                            <i class="bi bi-facebook fs-5"></i>
+                        </a>
+                        <a href="https://twitter.com/YOUR_PAGE_URL" target="_blank" class="me-3 text-decoration-none text-muted">
+                            <i class="bi bi-twitter-x fs-5"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/feed/" target="_blank" class="me-3 text-decoration-none text-muted">
+                            <i class="bi bi-linkedin fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+
+
+                <div class="row mt-3">
+                    <div class="col-12 text-center">
+                        <p class="mb-0 hover-text">&copy; @DateTime.Now.Year StudMarket. All rights reserved.</p>
+                    </div>
+                </div>
+        </div>
+    </footer>
+
+    <!-- Combined JavaScript -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <style>
+        .hover-effect:hover {
+            color: gold !important;
+            transform: translateX(5px);
+            transition: all 0.2s ease-in-out;
+
+
+        }
+
+        .contact-icon {
+            margin-right: 8px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            color: awhite; /* default muted color */
+        }
+
+            .contact-icon:hover {
+                color: gold; /* Bootstrap primary color */
+                transform: scale(1.2);
+            }
+
+        
+
+        .hover-highlight {
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+            .hover-highlight:hover {
+                color: gold; /* Bootstrap primary color */
+                transform: translateX(4px); /* subtle horizontal movement */
+            }
+
+        .social-links i {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover i {
+            color: gold /* Bootstrap primary blue */
+            transform: scale(1.3); /* slightly larger for visibility */
+        }
+
+        .social-links a .bi-facebook:hover {
+            color: gold;
+        }
+
+        .social-links a .bi-twitter-x:hover {
+            color: gold;
+        }
+
+        .social-links a .bi-linkedin:hover {
+            color: gold;
+        }
+
+        .social-links i {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .social-links a:hover i {
+            transform: scale(1.3);
+        }
+
+        .hover-text {
+            transition: color 0.3s ease, transform 0.3s ease; /* Smooth transition for color and transform */
+        }
+
+            .hover-text:hover {
+                color: gold; /* Change text color to blue when hovered */
+                transform: scale(1.1); /* Slightly increase the size when hovered */
+            }
+
+        .hover-effect {
+            transition: color 0.3s ease, transform 0.3s ease; /* Smooth transition for color and scaling */
+        }
+
+            .hover-effect:hover {
+                color: gold; /* Change text color to gold on hover */
+                transform: scale(1.1); /* Slightly scale up the text */
+            }
+
+
+            
+    </style>
+
+</body>
+</html>

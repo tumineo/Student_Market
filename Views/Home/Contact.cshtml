@@ -1,0 +1,125 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container mt-4">
+    <h1>Contact Our Business</h1>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mt-3 @(TempData["IsSuccess"] != null ? "gold-alert" : "")">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <style>
+        .alert {
+            background-color: #FFD700;
+            border-color: #D4AF37;
+            color: #333; /* Dark text for better contrast on gold */
+        }
+
+        /* Optional: Add some animation for emphasis */
+        .alert {
+            animation: goldPulse 2s infinite;
+        }
+
+        @@keyframes goldPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+    </style>
+
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Get In Touch</h3>
+                    <p class="mb-4">Fill out the form below to send inquiries to our site administrator.</p>
+
+                    <form asp-action="SendContactEmail" method="post">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select class="form-select" id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="General Inquiry">General Inquiry</option>
+                                <option value="Student Management">Student Management</option>
+                                <option value="E-commerce Support">E-commerce Support</option>
+                                <option value="Technical Issues">Technical Issues</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Your Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title">Contact Information</h3>
+                    <address>
+                        <strong>Central University of Technology</strong><br>
+                        1 Mothusi Road, Thabong<br>
+                        Welkom<br>
+                        <abbr title="Phone">P:</abbr> 051 456-7890
+                    </address>
+
+                    <h4 class="mt-4">Email</h4>
+                    <p>
+                        <a href="mailto:info@studmarket.com">info@studmarket.com</a>
+                    </p>
+
+                    <h4 class="mt-4">Hours</h4>
+                    <p>
+                        Monday-Friday: 9:00 AM - 5:00 PM<br>
+                        Saturday: 10:00 AM - 2:00 PM<br>
+                        Sunday: Closed
+                    </p>
+
+                    <div class="alert alert-info mt-3">
+                        For urgent matters outside office hours, please email
+                        <a href="mailto:info@studmarket.com">info@studmarket.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

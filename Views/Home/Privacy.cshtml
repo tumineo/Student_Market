@@ -1,0 +1,131 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+<style>
+    body {
+        background-image: url('/images/t.jpg'); /* Same as home page */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    .privacy-policy-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: rgba(0, 0, 0, 0.7);
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+        color: #ffc107;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid #ffc107;
+        font-weight: bold;
+    }
+
+    .privacy-content {
+        margin-top: 2rem;
+        line-height: 1.6;
+        color: #fff;
+    }
+
+        .privacy-content p {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+    .contact-info {
+        margin-top: 2rem;
+        font-weight: 500;
+        background-color: rgba(255, 193, 7, 0.1);
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-left: 3px solid #ffc107;
+    }
+
+        .contact-info a {
+            color: #ffc107;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .contact-info a:hover {
+                color: #fff;
+                text-decoration: underline;
+            }
+
+    /* Animation for the heading */
+    .animated-heading {
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: fadeIn 1s forwards 0.5s;
+    }
+
+    @@keyframes fadeIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive design */
+    @@media (max-width: 768px) {
+        .privacy-policy-container {
+            padding: 1.5rem;
+            margin: 1rem;
+        }
+
+        .privacy-content p {
+            text-align: left;
+            padding: 0;
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<div class="privacy-policy-container">
+    <h1 class="animated-heading">@ViewData["Title"]</h1>
+
+    <div class="privacy-content">
+        <p>
+            To process orders and offer customer service, StudMarket gathers personal data such as your name,
+            email address, address, and payment information. In order to enhance our services, we also collect
+            non-personal information like your IP address and browsing habits.
+        </p>
+
+        <p>
+            Your data is not sold by us. We only divulge it to reliable third parties when required,
+            such as shipping partners or payment processors. Through your browser, you may manage cookies,
+            which are used to improve your surfing experience.
+        </p>
+
+        <p>
+            Although industry-standard security procedures are used to protect your information,
+            no system is completely safe. You can choose not to receive marketing emails at any time,
+            and you have the right to view, amend, or remove your data.
+        </p>
+
+        <p>
+            Children under the age of thirteen should not use StudMarket. If you continue to use our services
+            after we make changes to this policy, you agree to those changes.
+        </p>
+
+        <p class="contact-info">
+            Please email <a href="mailto:privacy@studmarket.com">privacy@studmarket.com</a>
+            with any privacy-related questions.
+        </p>
+    </div>
+</div>
+
+<script>
+    // Ensure the animation runs when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animation is handled via CSS
+    });
+</script>

@@ -1,0 +1,387 @@
+﻿@{
+    ViewData["Title"] = "Initialize Database Page";
+}
+<style>
+    body {
+        background-image: url('/images/t.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: white;
+    }
+
+    .database-container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background-color: rgba(0, 0, 0, 0.7);
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+        color: #ffc107;
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    h2 {
+        color: #ffc107;
+        border-left: 4px solid #ffc107;
+        padding-left: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .database-visual {
+        display: flex;
+        justify-content: center;
+        margin: 2rem 0;
+    }
+
+    .database-tables {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .table-card {
+        background: rgba(255, 193, 7, 0.1);
+        border: 1px solid #ffc107;
+        border-radius: 8px;
+        padding: 1rem;
+        width: 150px;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        /* Removed the initial invisible state */
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+        .table-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .table-card i {
+            font-size: 2rem;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .table-card h3 {
+            font-size: 1rem;
+            margin: 0;
+            color: white;
+        }
+
+    /* Rest of your existing styles... */
+    .progress-container {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        margin: 2rem 0;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: linear-gradient(90deg, #ffc107, #ff9800);
+        width: 0;
+        transition: width 1s ease;
+        border-radius: 5px;
+    }
+
+    .feedback-message {
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 5px;
+        margin-top: 1rem;
+        min-height: 100px;
+        font-family: monospace;
+        white-space: pre-wrap;
+        overflow-y: auto;
+        max-height: 200px;
+        border-left: 3px solid #ffc107;
+    }
+
+    @@keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.02);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .btn-initialize {
+        background: #ffc107;
+        color: black;
+        border: none;
+        padding: 0.75rem 2rem;
+        font-weight: bold;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 2rem auto;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-initialize:hover {
+            background: #ff9800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 1rem 0;
+    }
+
+    .status-dot {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #ffc107;
+        margin-right: 0.5rem;
+        animation: pulse 1.5s infinite;
+    }
+
+    /* Access Denied Modal Styles */
+    .denied-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+    }
+
+        .denied-modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+    .denied-content {
+        background: linear-gradient(135deg, #1a1a1a, #2c3e50);
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        max-width: 500px;
+        border: 2px solid #ff3333;
+        box-shadow: 0 0 25px rgba(255, 51, 51, 0.6);
+        transform: scale(0.9);
+        transition: transform 0.3s ease;
+    }
+
+    .denied-modal.active .denied-content {
+        transform: scale(1);
+    }
+
+    .denied-icon {
+        font-size: 4rem;
+        color: #ff3333;
+        margin-bottom: 1rem;
+        animation: shake 0.5s ease infinite;
+    }
+
+    .denied-title {
+        color: #ff3333;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+    }
+
+    .denied-message {
+        color: #fff;
+        margin-bottom: 1.5rem;
+    }
+
+    .denied-close {
+        background: #ff3333;
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+        .denied-close:hover {
+            background: #ff0000;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(255, 0, 0, 0.3);
+        }
+
+    @@keyframes shake {
+        0%, 100% {
+            transform: rotate(0);
+        }
+
+        20% {
+            transform: rotate(-5deg);
+        }
+
+        40% {
+            transform: rotate(5deg);
+        }
+
+        60% {
+            transform: rotate(-5deg);
+        }
+
+        80% {
+            transform: rotate(5deg);
+        }
+    }
+</style>
+
+<div class="database-container">
+    <h1>Student Management System</h1>
+
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h2>Database Initialization</h2>
+
+            <div class="database-visual">
+                <div class="database-tables" id="databaseTables">
+                    <!-- Table cards are now visible by default -->
+                    <div class="table-card" data-table="users" onclick="showDeniedModal('Users')">
+                        <i class="bi bi-people-fill"></i>
+                        <h3>Users</h3>
+                    </div>
+                    <div class="table-card" data-table="students" onclick="showDeniedModal('Students')">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <h3>Students</h3>
+                    </div>
+                    <div class="table-card" data-table="courses" onclick="showDeniedModal('Courses')">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                        <h3>Courses</h3>
+                    </div>
+                    <div class="table-card" data-table="enrollments" onclick="showDeniedModal('Enrollments')">
+                        <i class="bi bi-clipboard2-check-fill"></i>
+                        <h3>Enrollments</h3>
+                    </div>
+                    <div class="table-card" data-table="grades" onclick="showDeniedModal('Grades')">
+                        <i class="bi bi-award-fill"></i>
+                        <h3>Grades</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="statusText">Ready to initialize database</span>
+            </div>
+
+            <button class="btn-initialize" id="initializeBtn">
+                Initialize Database
+            </button>
+
+            <div class="feedback-message" id="feedbackMessage">
+                @Html.Raw(ViewBag.SeedDbFeedback?.Replace("\n", "<br>"))
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Access Denied Modal -->
+<div class="denied-modal" id="deniedModal">
+    <div class="denied-content">
+        <div class="denied-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+        <h2 class="denied-title">Access Denied</h2>
+        <p class="denied-message" id="deniedText">
+            You don't have permission to access this database table.
+        </p>
+        <button class="denied-close" onclick="hideDeniedModal()">
+            Close
+        </button>
+    </div>
+</div>
+
+<script>
+    // Access Denied Modal Functions
+    function showDeniedModal(tableName) {
+        const modal = document.getElementById('deniedModal');
+        const deniedText = document.getElementById('deniedText');
+
+        deniedText.innerHTML = `Access to <strong>${tableName}</strong> table is restricted.<br>Please contact your administrator.`;
+        modal.classList.add('active');
+    }
+
+    function hideDeniedModal() {
+        document.getElementById('deniedModal').classList.remove('active');
+    }
+
+    // Modified Initialization Script - cards are now visible by default
+    document.addEventListener('DOMContentLoaded', function() {
+        const initializeBtn = document.getElementById('initializeBtn');
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        const feedbackMessage = document.getElementById('feedbackMessage');
+
+        initializeBtn.addEventListener('click', function() {
+            initializeBtn.disabled = true;
+            statusText.textContent = "Initializing database...";
+            progressBar.style.width = '10%';
+
+            const tables = ['users', 'students', 'courses', 'enrollments', 'grades'];
+            const delay = 800;
+
+            tables.forEach((table, index) => {
+                setTimeout(() => {
+                    const progress = ((index + 1) / tables.length) * 100;
+                    progressBar.style.width = `${progress}%`;
+
+                    statusText.textContent = `Creating ${table} table...`;
+                    feedbackMessage.innerHTML += `<br>✔ Created ${table} table`;
+                    feedbackMessage.scrollTop = feedbackMessage.scrollHeight;
+
+                    if (index === tables.length - 1) {
+                        setTimeout(() => {
+                            statusText.textContent = "Database initialized successfully!";
+                            initializeBtn.textContent = "Initialization Complete";
+                            progressBar.style.background = "#4CAF50";
+                        }, 500);
+                    }
+                }, delay * (index + 1));
+            });
+        });
+
+        if (feedbackMessage.textContent.trim() !== "") {
+            progressBar.style.width = '100%';
+            progressBar.style.background = "#4CAF50";
+            initializeBtn.textContent = "Database Initialized";
+            initializeBtn.disabled = true;
+            statusText.textContent = "Database ready";
+        }
+    });
+</script>

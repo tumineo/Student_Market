@@ -1,0 +1,98 @@
+﻿using StudMarket.Data;
+using StudMarket.Interfaces;
+using StudMarket.Models;
+using Microsoft.EntityFrameworkCore;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+
+
+namespace StudMarket.Repositories
+{
+    public class StudentRepo : IStudent
+    {
+        private readonly SQLiteDBContext _context;
+
+        public StudentRepo(SQLiteDBContext context)
+        {
+            _context = context;
+        }
+
+        public Student Create(Student student)
+        {
+            _context.Add(student);
+            _context.SaveChanges();
+            return student;
+        }
+
+        public bool Delete(Student student)
+        {
+            _context.Remove(student);
+            _context.SaveChanges();
+            return IsExist(student.StudentNumber);
+        }
+
+        public Student Details(string id)
+        {
+            var student = _context.Students?.FirstOrDefault(x => x.StudentNumber == id);
+            return student;
+        }
+
+        public Student ByEmail(string id)
+        {
+            var student = _context.Students?.FirstOrDefault(x => x.Email == id);
+            return student;
+        }
+
+        public Student Edit(Student student)
+        {
+            _context.Update(student);
+            _context.SaveChanges();
+            return student;
+        }
+
+        public IQueryable<Student> GetStudents(string searchString, string sortOrder)
+        {
+            
+            var student = _context.Students
+               .ToList();
+
+            var query = _context.Students.AsQueryable();
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                query = query.Where(s => s.StudentNumber.Contains(searchString));
+            }
+            switch (sortOrder)
+            {
+                case "number_desc":
+                    student = student.OrderByDescending(s => s.StudentNumber).ToList();
+                    break;
+                case "name_desc":
+                    student = student.OrderByDescending(s => s.Surname).ToList();
+                    break;
+                case "Date":
+                    student = student.OrderBy(s => s.EnrollmentDate).ToList();
+                    break;
+                case "date_desc":
+                    student = student.OrderByDescending(s => s.EnrollmentDate).ToList();
+                    break;
+                default:
+                    student = student.OrderBy(s => s.Surname).ToList();
+                    break;
+            }
+
+            return query;
+        }
+
+        public bool IsExist(string id)
+        {
+            bool isExist = false;
+            Student existStudent = Details(id);
+            if (existStudent == null)
+            {
+                isExist = true;
+            }
+            return isExist;
+        }
+
+    }
+}

@@ -1,0 +1,240 @@
+﻿@model IEnumerable<StudMarket.Models.Product>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    ViewData["Title"] = "Marketplace";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Marketplace</h1>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <form asp-action="Index" method="get" class="row g-2">
+                <div class="col-md-5">
+                    <input type="text" name="search" value="@ViewData["CurrentSearch"]"
+                           class="form-control" placeholder="Search products..." />
+                </div>
+                <div class="col-md-4">
+                    <select name="category" class="form-select" asp-items="@(new SelectList(ViewBag.Categories))">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+        <div class="col-md-4 text-end">
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-action="CreateProduct" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Sell Product
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="row">
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 product-card">
+                    <img src="@WebConstants.ImagePath@product.ImagePath"
+                         class="card-img-top product-image"
+                         alt="@product.Name"
+                         style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <h6 class="text-success">@product.Price.ToString("C")</h6>
+                        <span class="badge bg-info mb-2">@product.Category</span>
+                        <p class="card-text">@product.Description</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                Posted by @product.Seller?.FirstName on
+                                @product.PostedDate.ToString("MMM dd, yyyy")
+                            </small>
+                            <div>
+                                <a asp-action="Details" asp-route-id="@product.Id"
+                                   class="btn btn-sm btn-outline-primary me-1">
+                                    <i class="bi bi-eye"></i> View
+                                </a>
+                                @if (User.Identity.IsAuthenticated && product.Seller?.UserId == UserManager.GetUserId(User))
+                                {
+                                    <button class="btn btn-sm btn-delete"
+                                            data-product-id="@product.Id"
+                                            data-product-name="@product.Name">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info mt-4">
+            No products found.
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a asp-action="CreateProduct" class="alert-link">
+                    Be the first to list a product!
+                </a>
+            }
+        </div>
+    }
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title text-danger">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete <strong id="productName"></strong>?</p>
+                <p class="text-muted small">This action cannot be undone.</p>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <form id="deleteForm" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash-fill"></i> Delete Permanently
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .product-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+        .product-image {
+            transition: transform 0.5s ease;
+        }
+
+            .product-image:hover {
+                transform: scale(1.05);
+            }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff6b6b, #ff3838);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-delete:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(255, 56, 56, 0.3);
+            }
+
+            .btn-delete::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                transition: 0.5s;
+            }
+
+            .btn-delete:hover::before {
+                left: 100%;
+            }
+
+        /* Modal styling */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #fff5f5, #ffebeb);
+        }
+
+        #deleteForm button {
+            transition: all 0.3s ease;
+        }
+
+            #deleteForm button:hover {
+                transform: scale(1.05);
+            }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Delete button click handler
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            const deleteModal = new bootstrap.Modal(document.getElementById('deleteModal'));
+            const productName = document.getElementById('productName');
+            const deleteForm = document.getElementById('deleteForm');
+
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-product-id');
+                    const name = this.getAttribute('data-product-name');
+
+                    // Set product name in modal
+                    productName.textContent = name;
+
+                    // Set form action
+                    deleteForm.action = '/Marketplace/Delete/' + productId;
+
+                    // Show modal
+                    deleteModal.show();
+                });
+            });
+
+            // Add animation to modal when shown
+            deleteModal._element.addEventListener('show.bs.modal', function() {
+                this.querySelector('.modal-content').style.transform = 'translateY(20px)';
+                this.querySelector('.modal-content').style.opacity = '0';
+            });
+
+            deleteModal._element.addEventListener('shown.bs.modal', function() {
+                this.querySelector('.modal-content').style.transform = 'translateY(0)';
+                this.querySelector('.modal-content').style.opacity = '1';
+                this.querySelector('.modal-content').style.transition = 'all 0.3s ease-out';
+            });
+        });
+    </script>
+}

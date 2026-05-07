@@ -1,0 +1,446 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    background-color: #111111;
+    color: #FFFFFF;
+    margin-bottom: 60px;
+}
+:root {
+    --primary-bg: #000000;
+    --primary-text: #FFD700;
+    --secondary-bg: #FFD700;
+    --secondary-text: #000000;
+    --accent-color: #FFD700;
+    --hover-bg: #333333;
+}
+
+.navbar {
+    background-color: var(--primary-bg) !important;
+    border-bottom: 2px solid var(--accent-color) !important;
+}
+
+.navbar-brand, .nav-link {
+    color: var(--primary-text) !important;
+}
+
+.navbar-brand:hover, .nav-link:hover {
+    color: var(--accent-color) !important;
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+.navbar-toggler {
+    border-color: var(--accent-color) !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 215, 0, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--secondary-text);
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-bg);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-outline-primary {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--accent-color);
+    color: var(--secondary-text);
+}
+
+footer {
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    border-top: 2px solid var(--accent-color) !important;
+}
+
+footer a {
+    color: var(--accent-color);
+}
+
+footer a:hover {
+     color: #FFFFFF;
+     text-decoration: none;
+}
+
+.table {
+    color: #FFFFFF;
+}
+
+.table th {
+    background-color: #333333;
+    color: var(--accent-color);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 215, 0, 0.1);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(255, 215, 0, 0.2);
+    color: #FFFFFF;
+}
+
+.card {
+    background-color: #222222;
+    border: 1px solid var(--accent-color);
+    color: #FFFFFF;
+}
+
+.card-header {
+    background-color: #333333;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--accent-color);
+}
+
+.form-control {
+    background-color: #333333;
+    border: 1px solid #555555;
+    color: #FFFFFF;
+}
+
+.form-control:focus {
+    background-color: #444444;
+    border-color: var(--accent-color);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+}
+
+.dropdown-menu {
+    background-color: #333333;
+    border: 1px solid var(--accent-color);
+}
+
+.dropdown-item {
+    color: #FFFFFF;
+}
+
+.dropdown-item:hover {
+    background-color: var(--accent-color);
+    color: #000000;
+}
+
+.dropdown-divider {
+    border-top: 1px solid var(--accent-color);
+}
+
+.text-muted {
+    color: #AAAAAA !important;
+}
+
+.alert-success {
+    background-color: rgba(40, 167, 69, 0.2);
+    border-color: rgba(40, 167, 69, 0.3);
+    color: #FFFFFF;
+}
+
+.alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    border-color: rgba(220, 53, 69, 0.3);
+    color: #FFFFFF;
+}
+
+.badge-primary {
+    background-color: var(--accent-color);
+    color: #000000;
+}
+
+.bg-white {
+    background-color: #222222 !important;
+}
+
+.text-dark {
+    color: #FFFFFF !important;
+}
+
+.box-shadow {
+    box-shadow: 0 0.25rem 0.75rem rgba(255, 215, 0, 0.1);
+}
+
+.border-bottom {
+    border-bottom: 1px solid var(--accent-color) !important;
+}
+
+.border-top {
+    border-top: 1px solid var(--accent-color) !important;
+}
+
+.product-image {
+    transition: transform 0.3s;
+}
+
+.product-image:hover {
+    transform: scale(1.03);
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Search form styling */
+.form-actions.no-color p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+.list-group-item {
+    border-left: none;
+    border-right: none;
+}
+
+.btn-default {
+    background-color: white;
+    color: black;
+    border: 1px solid white;
+    padding: 6px 12px;
+}
+
+.btn-default:hover {
+    background-color: var(--hover-bg);
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    padding: 6px 0;
+}
+
+ .btn-link:hover {
+    color: white;
+    text-decoration: underline;
+ }
+
+.form-control {
+    display: inline-block;
+    width: auto;
+    background-color: #333333;
+    color: white;
+    border: 1px solid #555555;
+    padding: 6px 12px;
+    border-radius: 0;
+    border: 1px solid #ced4da;
+}
+
+ .form-control:focus {
+    background-color: #444444;
+    color: white;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+ }
+
+.social-links a {
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+    .social-links a:hover {
+        color: #0d6efd;
+        transform: translateY(-3px);
+    }
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.btn-primary {
+    padding: 8px 24px;
+    border-radius: 0;
+}
+
+/* Add these styles to your existing CSS file */
+
+/* Form control styling */
+.form-control {
+    background-color: #333333;
+    border: 1px solid #555555;
+    color: #FFFFFF;
+    width: 100%; /* Make inputs full width of their container */
+    padding: 0.375rem 0.75rem; /* Standard Bootstrap padding */
+    border-radius: 0.25rem; /* Slightly rounded corners */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+    .form-control:focus {
+        background-color: #444444;
+        border-color: var(--accent-color);
+        color: #FFFFFF;
+        box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+    }
+
+/* Form label styling */
+.form-label {
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Form select styling */
+.form-select {
+    background-color: #333333;
+    border: 1px solid #555555;
+    color: #FFFFFF;
+    width: 100%; /* Full width */
+    padding: 0.375rem 2.25rem 0.375rem 0.75rem; /* Proper select padding */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23FFD700' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+    .form-select:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+    }
+
+/* Textarea specific styling */
+textarea.form-control {
+    min-height: calc(1.5em + 0.75rem + 2px); /* Minimum height */
+    resize: vertical; /* Allow vertical resizing only */
+}
+
+/* Button styling to match the first example */
+.btn-primary {
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+}
+
+/* Card specific styling for forms */
+.card .card-body {
+    padding: 2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+    .card .card-body {
+        padding: 1.5rem;
+    }
+}
+
+.text-gold {
+    color: #FFD700;
+}
+
+.btn-gold {
+    background-color: #FFD700;
+    color: #000;
+    border-color: #FFD700;
+}
+
+    .btn-gold:hover {
+        background-color: #000;
+        color: #FFD700;
+        border-color: #FFD700;
+    }
+
+/* Team Card Hover Effect */
+.team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #333;
+}
+
+    .team-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+        border-color: #FFD700;
+    }
+
+/* Card Styling */
+.card {
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+}
+
+.card-title {
+    border-bottom: 2px solid #FFD700;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Image Styling */
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid #333;
+}
+
+
+
+/* Teeter Animation */
+.team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .team-card:hover {
+        animation: teeter 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+        border-color: #FFD700;
+    }
+
+@keyframes teeter {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(3deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+
+
+
+
